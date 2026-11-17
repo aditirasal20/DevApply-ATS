@@ -230,14 +230,6 @@ throw Error("Insufficient Credits");
 | Usage Analytics | ![](./screenshots/usage.png) |
 
 ---
-
-## 🚀 Getting Started
-
-```bash
-git clone https://github.com/AdityaBhosale22/devapply.git
-cd devapply
-````
-
 ### Install Dependencies
 
 ```bash
@@ -264,14 +256,6 @@ npm start
 * Resume version tracking
 * AI prompt optimization
 * Multi-tenant SaaS support
-
----
-
-## 👨‍💻 Author
-
-**Aditya Bhosale**
-
-GitHub: [https://github.com/AdityaBhosale22](https://github.com/AdityaBhosale22)
 
 ---
 
