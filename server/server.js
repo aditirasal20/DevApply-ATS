@@ -23,6 +23,8 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
   "http://localhost:3000",
+  "https://dev-apply-ats.vercel.app",
+  "https://dev-apply-p7sffexn5-aditirasal20s-projects.vercel.app",
   ...(process.env.FRONTEND_URL || "")
     .split(",")
     .map((url) => url.trim())
