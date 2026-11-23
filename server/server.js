@@ -1,5 +1,5 @@
-
 import "dotenv/config";
+import atsRoutes from "./routes/ats.routes.js";
 
 import express from "express";
 import cors from "cors";
@@ -47,6 +47,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // API routes
 app.use("/api/resume", resumeRoutes);
+app.use("/api/ats", atsRoutes);
 app.use("/api/activities", activityRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/subscription", subscriptionRoutes);
