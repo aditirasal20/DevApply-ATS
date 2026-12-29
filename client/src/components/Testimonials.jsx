@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { IconArrowLeft, IconArrowRight } from './icons';
 
 export default function Testimonials() {
   const cardsData = [
@@ -43,12 +43,26 @@ export default function Testimonials() {
 
   const [index, setIndex] = useState(0);
   const card = cardsData[index];
-  return <section className="testimonial-section" aria-labelledby="testimonials-title">
-    <div className="marketing-section testimonial-layout">
-      <div><p className="text-sm text-gray-600 mb-4">Wall of Love</p><h2 id="testimonials-title" className="section-title">Loved by builders</h2><p className="section-copy mt-5">Join thousands of developers landing their dream roles with AI.</p>
-        <div className="flex gap-3 items-center mt-8"><button className="icon-button" aria-label="Previous testimonial" onClick={() => setIndex((index + cardsData.length - 1) % cardsData.length)}><ArrowLeft size={18} /></button><span className="text-sm text-gray-600 tabular-nums">{index + 1} / {cardsData.length}</span><button className="icon-button" aria-label="Next testimonial" onClick={() => setIndex((index + 1) % cardsData.length)}><ArrowRight size={18} /></button></div>
+  return <section className="voices band" aria-labelledby="testimonials-title">
+    <div className="voices__head">
+      <div><p className="kicker">Wall of Love</p><h2 id="testimonials-title">Loved by builders</h2></div>
+      <p>Join thousands of developers landing their dream roles with AI.</p>
+    </div>
+    <figure className="voices__figure" aria-live="polite" aria-atomic="true">
+      <svg className="voices__mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M0 48V26L14 0h14L20 22h8v26zM36 48V26L50 0h14l-8 22h8v26z" /></svg>
+      <blockquote>{card.text}</blockquote>
+      <figcaption>
+        <span className="voices__avatar" aria-hidden="true">{card.name.split(' ').map(part => part[0]).join('')}</span>
+        <span><strong>{card.name}</strong> <span className="voices__handle">{card.handle}</span><span className="voices__role">{card.role}</span></span>
+      </figcaption>
+    </figure>
+    <div className="voices__controls">
+      <div className="voices__steps" aria-hidden="true">{cardsData.map((c, i) => <span key={c.handle} className={i === index ? 'is-current' : ''} />)}</div>
+      <span className="voices__count">{index + 1} / {cardsData.length}</span>
+      <div className="voices__buttons">
+        <button className="icon-btn" aria-label="Previous testimonial" onClick={() => setIndex((index + cardsData.length - 1) % cardsData.length)}><IconArrowLeft size={20} /></button>
+        <button className="icon-btn" aria-label="Next testimonial" onClick={() => setIndex((index + 1) % cardsData.length)}><IconArrowRight size={20} /></button>
       </div>
-      <div aria-live="polite" aria-atomic="true"><blockquote className="testimonial-quote">“{card.text}”</blockquote><div className="flex items-center gap-3 mt-7"><span className="testimonial-avatar" aria-hidden="true">{card.name.split(' ').map(part => part[0]).join('')}</span><div><p className="font-semibold text-sm">{card.name} <span className="text-gray-500 font-normal">{card.handle}</span></p><p className="text-sm text-gray-600">{card.role}</p></div></div></div>
     </div>
   </section>;
 }

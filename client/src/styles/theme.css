@@ -1,0 +1,172 @@
+/*
+ * DevApply design tokens — "Proof Sheet".
+ * Every colour, font, space, corner, shadow and icon setting lives here.
+ * The dark set follows the operating system preference.
+ */
+:root {
+  color-scheme: light;
+
+  /* Fixed brand colours (shared by both themes) */
+  --brand-pine: #0f3d35;
+  --brand-pine-deep: #0a2a25;
+  --brand-paper: #f6f8f4;
+  --brand-ink: #10231f;
+  --brand-mark: #f5c518;
+  --brand-mark-hover: #ffd84a;
+  --brand-redline: #e4572e;
+  --brand-mist: #b9cec6;
+  --brand-rule: #3d665d;
+
+  /* Surfaces */
+  --bg: #e7ece7;
+  --surface: #f8faf6;
+  --sunken: #dbe2dc;
+  --hover: #eef2ec;
+
+  /* Text and rules */
+  --ink: #10231f;
+  --ink-soft: #2c403a;
+  --muted: #4c5e58;
+  --line: #bcc8c0;
+  --line-strong: #6f827a;
+  --rule: #10231f;
+  --grid: rgb(16 35 31 / 0.07);
+
+  /* Actions */
+  --primary: #0f4a40;
+  --primary-hover: #0a332c;
+  --on-primary: #f6f8f4;
+  --link: #0f5a4d;
+  --accent: #b23c14;
+  --focus: #c2410c;
+  --selection: #f5c518;
+  --on-selection: #10231f;
+
+  /* Inverse band */
+  --band: #0f3d35;
+  --on-band: #f6f8f4;
+  --band-muted: #b9cec6;
+  --band-rule: #3d665d;
+  --band-grid: rgb(246 248 244 / 0.07);
+
+  /* States */
+  --success: #17663a;
+  --success-bg: #dcefe0;
+  --warning: #7a4f00;
+  --warning-bg: #f8ebc4;
+  --danger: #a8261a;
+  --danger-bg: #f8e0da;
+  --info: #0f5a66;
+  --info-bg: #d9ebec;
+  --disabled-bg: #d3dbd5;
+  --disabled-ink: #55665f;
+  --backdrop: rgb(10 42 37 / 0.6);
+
+  /* Charts */
+  --chart-bar: #0f4a40;
+  --chart-cursor: rgb(245 197 24 / 0.3);
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.5rem, 2.4vw, 2rem);
+  --text-3xl: clamp(2rem, 3.6vw, 3rem);
+  --text-4xl: clamp(2.25rem, 5vw, 4rem);
+  --text-hero: clamp(2.75rem, 6.6vw, 6rem);
+  --leading-tight: 0.98;
+  --leading-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-label: 0.08em;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --section-y: clamp(4rem, 8vw, 7rem);
+  --frame: 1440px;
+  --control-h: 2.875rem;
+  --bar-h: 4rem;
+
+  /* Corners and borders */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --border: 1px;
+  --border-strong: 2px;
+
+  /* Shadows: hard, print-like offsets */
+  --shadow-color: #10231f;
+  --shadow-sm: 2px 2px 0 var(--shadow-color);
+  --shadow-md: 4px 4px 0 var(--shadow-color);
+  --shadow-lg: 8px 8px 0 var(--shadow-color);
+  --shadow-mark: 6px 6px 0 var(--brand-mark);
+
+  /* Icons */
+  --icon-stroke: 1.9;
+  --icon-cap: square;
+  --icon-join: miter;
+  --icon-fill: var(--brand-mark);
+  --icon-fill-opacity: 0.9;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 140ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0b1513;
+    --surface: #121f1c;
+    --sunken: #0e1917;
+    --hover: #1a2b27;
+
+    --ink: #e8efea;
+    --ink-soft: #c9d6d0;
+    --muted: #a2b4ac;
+    --line: #2b3e39;
+    --line-strong: #6a857b;
+    --rule: #7f9a90;
+    --grid: rgb(232 239 234 / 0.06);
+
+    --primary: #8fd6bf;
+    --primary-hover: #b4e6d5;
+    --on-primary: #0b1513;
+    --link: #8fd6bf;
+    --accent: #ff9b70;
+    --focus: #ff9b70;
+
+    --band: #143f37;
+
+    --success: #8fdba6;
+    --success-bg: #163324;
+    --warning: #f3cf6b;
+    --warning-bg: #352b12;
+    --danger: #ffa898;
+    --danger-bg: #3d1d18;
+    --info: #8fd3dc;
+    --info-bg: #14323a;
+    --disabled-bg: #1d2c28;
+    --disabled-ink: #93a59e;
+    --backdrop: rgb(0 0 0 / 0.7);
+
+    --chart-bar: #8fd6bf;
+    --chart-cursor: rgb(245 197 24 / 0.14);
+
+    --shadow-color: #3f5a52;
+    --icon-fill-opacity: 0.45;
+  }
+}

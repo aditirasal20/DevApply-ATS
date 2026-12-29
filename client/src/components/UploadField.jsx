@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileText, UploadCloud } from 'lucide-react';
+import { IconDoc, IconFail, IconUpload } from './icons';
 
 export default function UploadField({ file, onChange, disabled = false }) {
   const [dragging, setDragging] = useState(false);
@@ -13,13 +13,16 @@ export default function UploadField({ file, onChange, disabled = false }) {
     setError('');
     onChange(next);
   };
-  return <div>
-    <label className={`upload-zone ${dragging ? 'dragging' : ''}`} onDragOver={e => { e.preventDefault(); if (!disabled) setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={e => { e.preventDefault(); setDragging(false); acceptFile(e.dataTransfer.files[0]); }}>
+  return <div className="upload">
+    <label className={`upload-zone ${dragging ? 'dragging' : ''} ${file ? 'has-file' : ''} ${disabled ? 'is-disabled' : ''} ${error ? 'has-error' : ''}`} onDragOver={e => { e.preventDefault(); if (!disabled) setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={e => { e.preventDefault(); setDragging(false); acceptFile(e.dataTransfer.files[0]); }}>
       <input type="file" accept=".pdf,application/pdf" disabled={disabled} aria-label="Upload resume PDF, maximum 5 MB" onChange={e => { acceptFile(e.target.files[0]); e.target.value = ''; }} />
-      <span className="tool-icon">{file ? <FileText size={24} /> : <UploadCloud size={24} />}</span>
-      <span className="font-medium text-sm">{file ? file.name : 'Click to upload or drag and drop'}</span>
-      <span className="text-xs text-gray-500">{file ? 'Ready to analyze · Click to replace' : 'PDF files only · Maximum 5 MB'}</span>
+      <span className="upload-zone__icon">{file ? <IconDoc size={28} /> : <IconUpload size={28} />}</span>
+      <span className="upload-zone__text">
+        <span className="upload-zone__title">{file ? file.name : 'Click to upload or drag and drop'}</span>
+        <span className="upload-zone__hint">{file ? 'Ready to analyze · Click to replace' : 'PDF files only · Maximum 5 MB'}</span>
+      </span>
+      <span className="upload-zone__tag" aria-hidden="true">PDF</span>
     </label>
-    {error && <p role="alert" className="mt-2 text-sm text-red-600">{error}</p>}
+    {error && <p role="alert" className="field-error"><IconFail size={16} />{error}</p>}
   </div>;
 }

@@ -1,53 +1,23 @@
 import React, { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from "@clerk/react";
-import {
-  LayoutDashboard,
-  Activity,
-  CreditCard,
-  Zap,
-  Clock,
-  FileText,
-  Target,
-  PenTool,
-  Code,
-  Loader2,
-  BarChart3,
-} from "lucide-react";
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-} from "recharts";
+import { IconBolt, IconChart, IconClock, IconCode, IconDoc, IconGrid, IconLetter, IconPlan, IconPulse, IconTarget } from "../components/icons";
+import { EmptyState, ErrorBanner, PageHeader, PageLoader, PanelHead } from "../components/ui";
+import UsageChart from "../components/UsageChart";
 
-
-// Helper to map feature names to icons/colors
+// Helper to map feature names to icons
 const getFeatureStyle = (featureName) => {
   const styles = {
-    "Resume Analyzer": { icon: FileText, color: "text-blue-600 bg-blue-100" },
-    "Cover Letter Generator": {
-      icon: PenTool,
-      color: "text-purple-600 bg-purple-100",
-    },
-    "Job Fit Analyzer": {
-      icon: Target,
-      color: "text-emerald-600 bg-emerald-100",
-    },
-    "Project Bullet Generator": {
-      icon: Code,
-      color: "text-orange-600 bg-orange-100",
-    },
+    "Resume Analyzer": { icon: IconDoc },
+    "Cover Letter Generator": { icon: IconLetter },
+    "Job Fit Analyzer": { icon: IconTarget },
+    "Project Bullet Generator": { icon: IconCode },
+    resume_analyzer: { icon: IconDoc },
+    cover_letter: { icon: IconLetter },
+    job_fit: { icon: IconTarget },
+    project_bullets: { icon: IconCode },
   };
-  return (
-    styles[featureName] || {
-      icon: Activity,
-      color: "text-slate-600 bg-slate-100",
-    }
-  );
+  return styles[featureName] || { icon: IconPulse };
 };
 
 // Helper to format raw feature keys if needed (e.g. "resume_analyzer" -> "Resume Analyzer")
@@ -160,192 +130,54 @@ export default function Dashboard() {
   }, [isLoaded, fetchDashboardData]);
 
   if (loading) {
-    return (
-      <div className="loading-state" role="status">
-        <Loader2 className="animate-spin text-primary" size={28} /><span>Loading your dashboard...</span>
-      </div>
-    );
+    return <PageLoader>Loading your dashboard...</PageLoader>;
   }
 
   return (
     <div className="app-page">
-      <div className="max-w-6xl mx-auto space-y-8">
-        {error && <div role="alert" className="error-banner flex flex-wrap items-center justify-between gap-3"><span>{error}</span><button className="underline font-semibold" onClick={fetchDashboardData}>Retry</button></div>}
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h1 className="text-3xl font-bold text-text-light dark:text-white tracking-tight flex items-center gap-3">
-              <div className="p-2 bg-primary/10 rounded-xl">
-                <LayoutDashboard className="text-primary" size={28} />
-              </div>
-              Dashboard
-            </h1>
-            <p className="text-gray-500 dark:text-gray-400 text-lg">
-              Welcome back! Here's an overview of your career optimization.
-            </p>
+      <PageHeader index="01" section="Overview" icon={IconGrid} title="Dashboard" description="Welcome back! Here's an overview of your career optimization." />
+      {error && <ErrorBanner onRetry={fetchDashboardData}>{error}</ErrorBanner>}
+
+      <div className="dash">
+        <section className="dash__balance band">
+          <p className="label"><IconBolt size={18} />Credits Left</p>
+          <h2 className="figure figure--xl">{stats.creditsRemaining}</h2>
+          <dl className="dash__facts">
+            <div><dt className="label"><IconPulse size={16} />Total Activities</dt><dd>{stats.totalAnalyses}</dd></div>
+            <div><dt className="label"><IconPlan size={16} />Current Plan</dt><dd>{stats.planType}</dd></div>
+          </dl>
+        </section>
+
+        <section className="panel dash__chart">
+          <PanelHead title="Feature Usage" icon={IconChart} />
+          <div className="panel__body">
+            {chartData.length === 0
+              ? <EmptyState icon={IconChart}>Your feature usage will appear here.</EmptyState>
+              : <div className="chart-box"><UsageChart data={chartData} xKey="feature" yKey="usage" horizontal /></div>}
           </div>
-        </div>
+        </section>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Total Analyses */}
-          <div className="glass-panel p-6 flex items-center justify-between ">
-            <div>
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-                Total Activities
-              </p>
-              <h2 className="text-3xl font-bold text-text-light dark:text-white">
-                {stats.totalAnalyses}
-              </h2>
-            </div>
-            <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-              <Activity size={24} />
-            </div>
-          </div>
-
-          {/* Active Plan */}
-          <div className="glass-panel p-6 flex items-center justify-between ">
-            <div>
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-                Current Plan
-              </p>
-              <h2 className="text-3xl font-bold text-text-light dark:text-white">
-                {stats.planType}
-              </h2>
-            </div>
-            <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
-              <CreditCard size={24} />
-            </div>
-          </div>
-
-          {/* Credits Remaining */}
-          <div className="glass-panel p-6 flex items-center justify-between ">
-            <div>
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-                Credits Left
-              </p>
-              <h2 className="text-3xl font-bold text-primary">
-                {stats.creditsRemaining}
-              </h2>
-            </div>
-            <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-              <Zap size={24} />
-            </div>
-          </div>
-        </div>
-
-        {/* Charts & Activity Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Feature Usage Chart */}
-          <div className="glass-panel p-6 flex flex-col">
-            <div className="flex items-center gap-2 mb-6">
-              <BarChart3 className="text-gray-400" size={20} />
-              <h2 className="text-xl font-bold text-text-light dark:text-white">
-                Feature Usage
-              </h2>
-            </div>
-
-            <div className="h-[300px] min-w-0">
-              {chartData.length === 0 ? <div className="h-full flex flex-col justify-center items-center gap-2 text-sm text-gray-500"><BarChart3 size={28} /><p>Your feature usage will appear here.</p></div> : <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData}>
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    vertical={false}
-                    stroke="#E2E8F0"
-                    opacity={0.3}
-                  />
-                  <XAxis
-                    dataKey="feature"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: "#94A3B8", fontSize: 12 }}
-                    dy={10}
-                  />
-                  <YAxis
-                    allowDecimals={false}
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: "#94A3B8", fontSize: 12 }}
-                  />
-                  <Tooltip
-                    cursor={{ fill: "rgba(99, 102, 241, 0.05)" }}
-                    contentStyle={{
-                      borderRadius: "12px",
-                      border: "1px solid rgba(255,255,255,0.1)",
-                      background: "rgba(255,255,255,0.9)",
-                      boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
-                    }}
-                  />
-                  <Bar
-                    isAnimationActive={false}
-                    dataKey="usage"
-                    fill="#6366f1"
-                    radius={[6, 6, 0, 0]}
-                    barSize={40}
-                  />
-                </BarChart>
-              </ResponsiveContainer>}
-            </div>
-          </div>
-
-          {/* Recent Activity Feed */}
-          <div className="glass-panel overflow-hidden flex flex-col">
-            <div className="p-6 border-b border-gray-200/50 dark:border-gray-700/50 flex items-center gap-2">
-              <Clock className="text-gray-400" size={20} />
-              <h2 className="font-bold text-text-light dark:text-white text-xl">
-                Recent Activity
-              </h2>
-            </div>
-
-            <div className="divide-y divide-gray-200/50 dark:divide-gray-700/50 overflow-y-auto max-h-[350px]">
-              {activities.length > 0 ? (
-                activities.slice(0, 5).map((activity) => {
-                  const { icon: Icon, color } = getFeatureStyle(
-                    activity.feature,
-                  );
-                  return (
-                    <div
-                      key={activity.id}
-                      className="p-4 hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors flex items-center justify-between group"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div
-                          className={`w-10 h-10 rounded-lg flex items-center justify-center ${color} bg-opacity-10 dark:bg-opacity-20`}
-                        >
-                          <Icon size={20} />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-text-light dark:text-gray-200">
-                            {formatFeature(activity.feature)}
-                          </p>
-                          <p className="text-sm text-gray-500 dark:text-gray-400">
-                            {new Date(activity.created_at).toLocaleDateString(
-                              undefined,
-                              {
-                                month: "short",
-                                day: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              },
-                            )}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
-                        -{activity.credits_used} credits
-                      </span>
-                    </div>
-                  );
-                })
-              ) : (
-                <div className="p-12 text-center text-gray-500 dark:text-gray-400">
-                  <Activity size={32} className="text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-                  <p>No activity yet.</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+        <section className="panel dash__log">
+          <PanelHead title="Recent Activity" icon={IconClock} />
+          {activities.length > 0 ? (
+            <ol className="log">
+              {activities.slice(0, 5).map((activity) => {
+                const { icon: Icon } = getFeatureStyle(activity.feature);
+                return (
+                  <li key={activity.id} className="log__row">
+                    <span className="log__time">
+                      {new Date(activity.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                    </span>
+                    <span className="log__name"><Icon size={20} />{formatFeature(activity.feature)}</span>
+                    <span className="log__cost">-{activity.credits_used} credits</span>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <div className="panel__body"><EmptyState icon={IconPulse}>No activity yet.</EmptyState></div>
+          )}
+        </section>
       </div>
     </div>
   );

@@ -1,9 +1,10 @@
 import React from 'react'
+import { PageHeader } from '../components/ui'
 
 const Community = () => {
   return (
-    <div>
-      <h1>Community</h1>
+    <div className="app-page">
+      <PageHeader index="08" section="Workspace" title="Community" />
     </div>
   )
 }

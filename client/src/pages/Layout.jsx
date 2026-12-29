@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { IconArrowLeft, IconClose, IconMenu } from '../components/icons';
+import Logo, { LogoMark } from '../components/Logo';
+import { PageLoader } from '../components/ui';
 import Sidebar from '../components/Sidebar';
 import { SignIn, useUser } from "@clerk/react";
 
@@ -30,20 +32,29 @@ export default function Layout() {
     return () => { document.removeEventListener('keydown', close); window.removeEventListener('resize', resize); };
   }, [sidebar]);
 
-  if (!isLoaded) return <div className="loading-state" role="status">Loading your workspace...</div>;
-  if (!user) return <div className="auth-page"><Link to="/" className="brand">DevApply.</Link><SignIn /><Link to="/" className="text-sm text-gray-600">Back to home</Link></div>;
+  if (!isLoaded) return <PageLoader full>Loading your workspace...</PageLoader>;
+  if (!user) return <div className="auth-page">
+    <aside className="auth-page__side band">
+      <Link to="/" className="brand"><Logo /></Link>
+      <div className="auth-page__pitch">
+        <LogoMark size={88} />
+        <p className="auth-page__title">Your career, moving forward.</p>
+        <p>The AI-powered career assistant helping developers land their dream jobs.</p>
+      </div>
+      <Link to="/" className="auth-page__back"><IconArrowLeft size={18} />Back to home</Link>
+    </aside>
+    <main className="auth-page__main"><SignIn /></main>
+  </div>;
 
   return <div className="app-shell">
     <a href="#workspace" className="skip-link">Skip to workspace</a>
-    <header className="app-topbar">
-      <Link to="/" className="brand" aria-label="DevApply home">DevApply.</Link>
-      <span className="hidden md:block text-xs text-gray-500">Your career, moving forward.</span>
-      <button ref={menu} className="icon-button md:hidden" aria-label={sidebar ? 'Close navigation' : 'Open navigation'} aria-expanded={sidebar} aria-controls="workspace-navigation" onClick={() => setSidebar(!sidebar)}>{sidebar ? <X size={20} /> : <Menu size={20} />}</button>
+    <header className="app-bar">
+      <Link to="/" className="brand" aria-label="DevApply home"><Logo size={34} /></Link>
+      <span className="app-bar__tagline">Your career, moving forward.</span>
+      <button ref={menu} className="app-bar__toggle" aria-label={sidebar ? 'Close navigation' : 'Open navigation'} aria-expanded={sidebar} aria-controls="workspace-navigation" onClick={() => setSidebar(!sidebar)}>{sidebar ? <IconClose size={22} /> : <IconMenu size={22} />}</button>
     </header>
-    <div className="app-body">
-      {sidebar && <button tabIndex={-1} className="sidebar-backdrop md:hidden" aria-label="Close navigation" onClick={closeSidebar} />}
-      <Sidebar sidebar={sidebar} setSidebar={setSidebar} />
-      <main id="workspace" tabIndex={-1} ref={content} className="app-content" inert={sidebar || undefined}><Outlet /></main>
-    </div>
+    {sidebar && <button tabIndex={-1} className="app-nav-backdrop" aria-label="Close navigation" onClick={closeSidebar} />}
+    <Sidebar sidebar={sidebar} setSidebar={setSidebar} />
+    <main id="workspace" tabIndex={-1} ref={content} className="app-content" inert={sidebar || undefined}><Outlet /></main>
   </div>;
 }
