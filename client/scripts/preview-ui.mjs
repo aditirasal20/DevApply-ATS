@@ -61,7 +61,7 @@ const server = await createServer({
         server.middlewares.use(async (req, res, next) => {
           if (!req.url.split('?')[0].includes('.') && !req.url.startsWith('/@')) {
             res.setHeader('Content-Type', 'text/html');
-            res.end(await server.transformIndexHtml(req.url, '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevApply UI fixtures</title></head><body><div id="root"></div><script type="module" src="/scripts/preview-entry.jsx"></script></body></html>'));
+            res.end(await server.transformIndexHtml(req.url, '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>ResumeLint UI fixtures</title></head><body><div id="root"></div><script type="module" src="/scripts/preview-entry.jsx"></script></body></html>'));
           } else next();
         });
       },

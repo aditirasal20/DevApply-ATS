@@ -1,4 +1,4 @@
-// DevApply icon set: 24px grid, square caps, mitred joins and an offset
+// ResumeLint icon set: 24px grid, square caps, mitred joins and an offset
 // highlighter block. Stroke and fill come from the theme tokens.
 const makeIcon = (name, d, fill) => {
   const Icon = ({ size = 20, className = '', ...rest }) => (

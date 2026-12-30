@@ -11,7 +11,7 @@ const plans = [
     name: "Free",
     price: "₹0",
     credits: "100 Credits",
-    description: "Perfect to explore DevApply",
+    description: "Perfect to explore ResumeLint",
     features: [
       "Resume Analyzer",
       "Basic AI Features",

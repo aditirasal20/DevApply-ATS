@@ -11,7 +11,7 @@ export default function NotFound() {
         <div>
           <p className="kicker">Error 404</p>
           <h1 className="section-title">This page isn't in the file.</h1>
-          <p className="lede">The address you opened doesn't match any page in DevApply.</p>
+          <p className="lede">The address you opened doesn't match any page in ResumeLint.</p>
           <Link to="/" className="btn btn--primary btn--lg"><IconArrowLeft size={18} />Back to home</Link>
         </div>
       </main>

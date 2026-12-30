@@ -49,7 +49,7 @@ export default function Layout() {
   return <div className="app-shell">
     <a href="#workspace" className="skip-link">Skip to workspace</a>
     <header className="app-bar">
-      <Link to="/" className="brand" aria-label="DevApply home"><Logo size={34} /></Link>
+      <Link to="/" className="brand" aria-label="ResumeLint home"><Logo size={34} /></Link>
       <span className="app-bar__tagline">Your career, moving forward.</span>
       <button ref={menu} className="app-bar__toggle" aria-label={sidebar ? 'Close navigation' : 'Open navigation'} aria-expanded={sidebar} aria-controls="workspace-navigation" onClick={() => setSidebar(!sidebar)}>{sidebar ? <IconClose size={22} /> : <IconMenu size={22} />}</button>
     </header>

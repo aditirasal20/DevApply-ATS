@@ -592,6 +592,15 @@ a.tool-row:focus-visible { outline-offset: -3px; }
   .breakdown { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .breakdown div { display: flex; justify-content: space-between; align-items: baseline; }
 }
+/* Narrow phones: keep the product name on one line in the hero and header. */
+@media (max-width: 379px) {
+  .hero h1 { font-size: 11.2vw; }
+}
+@media (max-width: 345px) {
+  .masthead__brand { padding-right: 0; }
+  .masthead__brand .logo-word { font-size: 1.1rem; }
+  .masthead__cta { padding-inline: var(--space-3); }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

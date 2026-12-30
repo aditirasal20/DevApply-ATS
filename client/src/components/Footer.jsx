@@ -35,6 +35,6 @@ export default function Footer() {
         </form>
       </div>
     </div>
-    <div className="colophon__legal"><p>© {new Date().getFullYear()} DevApply. All rights reserved.</p><div><span title="Privacy policy is not published yet">Privacy — coming soon</span><span title="Terms are not published yet">Terms — coming soon</span></div></div>
+    <div className="colophon__legal"><p>© {new Date().getFullYear()} ResumeLint. All rights reserved.</p><div><span title="Privacy policy is not published yet">Privacy — coming soon</span><span title="Terms are not published yet">Terms — coming soon</span></div></div>
   </footer>;
 }

@@ -15,7 +15,7 @@ export default function Testimonials() {
       name: "Avery Johnson",
       handle: "@averydev",
       role: "Full Stack Developer",
-      text: "DevApply's Resume Analyzer found critical keywords I was missing. My callback rate has jumped by at least 40% since I started using it.",
+      text: "ResumeLint's Resume Analyzer found critical keywords I was missing. My callback rate has jumped by at least 40% since I started using it.",
     },
     {
 
@@ -29,14 +29,14 @@ export default function Testimonials() {
       name: "Marcus Chen",
       handle: "@marcus_dev",
       role: "Junior Developer",
-      text: "As a self-taught dev, I struggled with how to present my portfolio. DevApply guided me to position my skills perfectly and helped me land my first tech role.",
+      text: "As a self-taught dev, I struggled with how to present my portfolio. ResumeLint guided me to position my skills perfectly and helped me land my first tech role.",
     },
     {
 
       name: "Sarah Jenkins",
       handle: "@sarahjtech",
       role: "React Developer",
-      text: "I was tired of writing repetitive cover letters. DevApply automated the boring parts while keeping my personal voice intact. A total game changer.",
+      text: "I was tired of writing repetitive cover letters. ResumeLint automated the boring parts while keeping my personal voice intact. A total game changer.",
     },
   ];
 

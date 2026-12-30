@@ -1,6 +1,6 @@
 {
-  "name": "DevApply",
-  "short_name": "DevApply",
+  "name": "ResumeLint",
+  "short_name": "ResumeLint",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#e7ece7",

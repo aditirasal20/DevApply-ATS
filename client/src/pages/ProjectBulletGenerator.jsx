@@ -78,7 +78,7 @@ export default function ProjectBulletGenerator() {
           <div className="form-stack">
             <div className="field">
               <label htmlFor="title" className="field__label">Project Name</label>
-              <input type="text" id="title" aria-label="Project Name" disabled={loading} value={title} onChange={(e) => setTitle(e.target.value)} className="input" placeholder="e.g. DevApply SaaS" />
+              <input type="text" id="title" aria-label="Project Name" disabled={loading} value={title} onChange={(e) => setTitle(e.target.value)} className="input" placeholder="e.g. ResumeLint SaaS" />
             </div>
             <div className="field">
               <label htmlFor="stack" className="field__label">Tech Stack (comma separated)</label>

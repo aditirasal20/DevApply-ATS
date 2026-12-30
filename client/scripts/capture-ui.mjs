@@ -11,7 +11,7 @@ if (workspace && new URL(target).port !== '5174') throw new Error('Workspace che
 if (!['127.0.0.1', 'localhost'].includes(new URL(target).hostname)) {
   throw new Error('This script only checks local development pages.');
 }
-const profile = await mkdtemp(path.join(tmpdir(), 'devapply-review-'));
+const profile = await mkdtemp(path.join(tmpdir(), 'resumelint-review-'));
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', '--no-first-run', '--no-default-browser-check',
   '--remote-debugging-port=9333', '--disable-gpu', '--user-data-dir=' + profile, 'about:blank',

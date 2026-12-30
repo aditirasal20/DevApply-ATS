@@ -56,7 +56,7 @@ export default function Hero() {
     <div className="hero__grid">
       <div className="hero__copy">
         <p className="kicker">The all-in-one AI career assistant</p>
-        <h1 id="hero-title">Elevate your career <span>with <mark>DevApply.</mark></span></h1>
+        <h1 id="hero-title">Elevate your career <span>with <mark>ResumeLint.</mark></span></h1>
         <p className="lede">The AI-powered career assistant helping developers land their dream jobs. Optimize resumes, generate cover letters, and track applications.</p>
         <div className="hero__actions">
           <Link className="btn btn--primary btn--lg" to="/app/dashboard">Start building <IconArrowRight size={18} /></Link>

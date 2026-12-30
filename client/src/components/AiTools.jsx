@@ -7,7 +7,7 @@ export default function AiTools() {
     <div className="tools__intro">
       <p className="kicker">Built for ambitious developers</p>
       <h2 id="tools-title" className="section-title">Everything you need to move forward.</h2>
-      <p className="lede">From improving your resume to finding the right opportunities, DevApply gives you the tools to build a stronger job search.</p>
+      <p className="lede">From improving your resume to finding the right opportunities, ResumeLint gives you the tools to build a stronger job search.</p>
     </div>
     <div className="tools__index">
       <ol>
